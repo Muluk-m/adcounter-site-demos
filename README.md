@@ -1,9 +1,9 @@
-# AD Counter 官网改版 · UI Demo
+# AD Counter 官网改版 · 设计报告
 
-设计稿预览站，不是线上产品 https://adcounter.io。无需登录，可直接在浏览器打开。
+公开设计说明，无需登录。不是线上产品 https://adcounter.io。
 
-- 总览：GitHub Pages 仓库根路径
+- 报告：仓库根路径，或 `/report/`
 - 方向一至五：`demo-1/` … `demo-5/`
-- Logo 方案：`logo/`
+- Logo 方案写在报告中；独立对照页仍在 `logo/`
 
 看板数字为示例数据。

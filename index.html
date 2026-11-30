@@ -3,66 +3,464 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AD Counter 官网改版 · UI Demo</title>
+  <title>AD Counter 官网改版 · 设计报告</title>
   <link rel="icon" href="shared/logo-badge.svg" type="image/svg+xml">
   <link rel="stylesheet" href="shared/fonts.css">
   <style>
+    :root{
+      --bg:#F7F4EE; --fg:#1A1916; --muted:#6A655C; --line:#E4DFD4;
+      --paper:#FFFcf7; --chip:#EFEBE3; --blue:#0B68BA; --ink:#1A1916;
+    }
     *{box-sizing:border-box}
-    body{margin:0;font-family:Inter,"Noto Sans Thai",sans-serif;color:#171717;background:#f7f7f8}
-    .wrap{width:min(1200px, calc(100% - 48px));margin:0 auto}
-    header{padding:48px 0 24px}
-    h1{margin:0;font-size:32px;letter-spacing:-.03em}
-    .sub{color:#60646c;font-size:15px;line-height:1.6;max-width:40em;margin:10px 0 0}
-    .rec{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 12px;border-radius:999px;background:#e6f2fc;color:#0B68BA;font-size:13px;font-weight:600}
-    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding:12px 0 64px}
-    a.card{display:block;background:#fff;border:1px solid #ececee;border-radius:16px;overflow:hidden;color:inherit;text-decoration:none}
-    a.card:hover{border-color:#0B68BA}
-    a.card.rec{box-shadow:0 0 0 2px #0B68BA}
-    .thumb{aspect-ratio:16/10;background:#eef2f6;overflow:hidden;border-bottom:1px solid #ececee}
-    .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
-    .meta{padding:16px 18px 18px}
-    .meta h2{margin:0 0 6px;font-size:18px;letter-spacing:-.02em}
-    .meta p{margin:0;color:#60646c;font-size:14px;line-height:1.55}
-    .tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#0B68BA;font-weight:600}
-    .row{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 0}
-    .row a{color:#0B68BA;font-size:14px}
-    footer{padding:0 0 48px;color:#60646c;font-size:13px}
-    @media(max-width:800px){.grid{grid-template-columns:1fr}}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:Inter,"Noto Sans Thai",sans-serif;
+      color:var(--fg); background:var(--bg);
+      font-size:16px; line-height:1.6;
+      overflow-x:clip;
+    }
+    h1,h2,h3{
+      font-family:"IBM Plex Serif","Songti SC","Noto Serif SC",serif;
+      font-weight:500; letter-spacing:-.03em; line-height:1.25;
+      margin:0; color:var(--fg);
+    }
+    a{color:var(--blue); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{width:min(1160px, calc(100% - 48px)); margin:0 auto}
+    @media (max-width:600px){ .wrap{width:calc(100% - 32px)} }
+
+    .top{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; flex-wrap:wrap;
+      padding:20px 0 18px; border-bottom:1px solid var(--line);
+    }
+    .brand{display:flex; align-items:center; gap:10px; color:inherit; text-decoration:none; font-weight:600; letter-spacing:-.02em}
+    .brand:hover{text-decoration:none}
+    .brand img{width:28px; height:28px}
+    .brand span{font-size:14px}
+    .topnav{display:flex; flex-wrap:wrap; gap:8px 16px; font-size:13px}
+    .topnav a{color:var(--muted)}
+    .topnav a:hover{color:var(--fg)}
+
+    .hero{padding:56px 0 16px}
+    .kicker{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:0 0 14px}
+    .hero h1{font-size:clamp(28px, 4.2vw, 44px); max-width:18em}
+    .lede{max-width:42em; color:var(--muted); margin:16px 0 0; font-size:16px}
+    .recs{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:32px 0 0}
+    .rec{
+      background:var(--paper); border:1px solid var(--line); border-radius:14px;
+      padding:20px 22px;
+    }
+    .rec.fav{border-color:rgba(11,104,186,.35); box-shadow:0 0 0 1px rgba(11,104,186,.12)}
+    .rec .tag{font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); font-weight:600; margin:0 0 8px}
+    .rec h2{font-size:22px}
+    .rec p{margin:8px 0 0; color:var(--muted); font-size:14px}
+    @media (max-width:700px){ .recs{grid-template-columns:1fr} .hero{padding-top:36px} }
+
+    .section{padding:48px 0 8px}
+    .section h2{font-size:clamp(24px, 3vw, 32px); margin-bottom:8px}
+    .section .sec-lead{color:var(--muted); max-width:42em; margin:0 0 24px; font-size:15px}
+
+    .decide{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+    .decide li{
+      display:grid; grid-template-columns:2.2em 1fr; gap:8px;
+      padding:14px 0; border-bottom:1px solid var(--line);
+      font-size:15px;
+    }
+    .decide .n{color:var(--muted); font-variant-numeric:tabular-nums}
+    .decide strong{font-weight:600}
+
+    .dir{
+      margin:0 0 48px; padding:0 0 8px;
+    }
+    .dir.featured{padding:22px 22px 16px; background:var(--paper); border:1px solid var(--line); border-radius:18px}
+    .dir-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:16px}
+    .dir-head h3{font-size:clamp(22px, 2.4vw, 28px)}
+    .pos{margin:8px 0 0; color:var(--muted); font-size:15px; max-width:40em}
+    .badge{
+      display:inline-block; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+      color:var(--blue); font-weight:600; background:#e6f2fc; padding:4px 8px; border-radius:999px; margin:0 0 8px
+    }
+    .badge.alt{background:var(--chip); color:var(--muted)}
+
+    .preview{border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--paper)}
+    .toolbar{
+      display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+      padding:10px 12px; border-bottom:1px solid var(--line); background:var(--paper);
+    }
+    .seg{display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:var(--bg)}
+    .seg button{
+      appearance:none; border:0; background:transparent; margin:0;
+      padding:6px 12px; font:inherit; font-size:13px; color:var(--muted); cursor:pointer;
+    }
+    .seg button[aria-pressed="true"]{background:var(--ink); color:var(--bg)}
+    .open{margin-left:auto; font-size:13px; white-space:nowrap; padding:6px 0}
+    .stage{position:relative; overflow:hidden; background:#E8E2D6; width:100%}
+    .frame{transform-origin:top left; background:#fff; will-change:transform}
+    .frame iframe{display:block; border:0; background:#fff}
+    .preview[data-mode="mobile"] .frame{
+      border-radius:24px; overflow:hidden;
+      box-shadow:0 16px 40px rgba(40,30,10,.14);
+    }
+
+    .points{margin:16px 0 0; padding:0; list-style:none}
+    .points li{position:relative; padding:0 0 8px 16px; color:var(--fg); font-size:14px; line-height:1.55}
+    .points li:last-child{padding-bottom:0}
+    .points li:before{content:""; position:absolute; left:0; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--blue)}
+
+    .logos{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    .logo-card{
+      background:var(--paper); border:1px solid var(--line); border-radius:16px;
+      padding:22px 18px 20px; display:flex; flex-direction:column; align-items:center; text-align:center;
+    }
+    .logo-card.used{border-color:rgba(11,104,186,.35); box-shadow:0 0 0 1px rgba(11,104,186,.12)}
+    .stages{display:flex; gap:10px; width:100%; justify-content:center; margin:12px 0 4px}
+    .stage-mark{width:112px; height:112px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:var(--bg); border:1px solid var(--line)}
+    .stage-mark.dark{background:#0B1020; border-color:#0B1020}
+    .stage-mark img{width:72px; height:72px}
+    .logo-card h3{font-size:18px; margin:12px 0 6px}
+    .logo-card p{margin:0; color:var(--muted); font-size:13px; line-height:1.55}
+    .word{margin-top:16px; display:flex; align-items:center; gap:8px; font-weight:600; font-size:15px; letter-spacing:-.02em}
+    .word img{width:24px; height:24px}
+    @media (max-width:800px){
+      .logos{grid-template-columns:1fr}
+    }
+
+    .copy-table{width:100%; border-collapse:collapse; font-size:14px; margin:8px 0 20px}
+    .copy-table th,.copy-table td{text-align:left; padding:10px 12px 10px 0; border-bottom:1px solid var(--line); vertical-align:top}
+    .copy-table th{color:var(--muted); font-weight:600; font-size:12px; letter-spacing:.04em}
+    .copy-notes{margin:0; padding:0; list-style:none}
+    .copy-notes li{padding:0 0 12px; font-size:15px}
+    .copy-notes li:last-child{padding-bottom:0}
+
+    footer.foot{padding:32px 0 56px; margin-top:32px; border-top:1px solid var(--line); color:var(--muted); font-size:13px}
+    footer.foot p{margin:0 0 6px}
+
+    @media (prefers-reduced-motion:reduce){
+      .frame{will-change:auto}
+    }
   </style>
 </head>
 <body>
-  <header class="wrap">
-    <h1>AD Counter 官网改版 · UI Demo</h1>
-    <p class="sub">5 个方向的高保真落地页。每页含导航、语言切换（中文 / English / ไทย）、卖点、同步流程、可信说明、项目方与投放方，以及页尾操作。看板数字为示例数据。这是设计稿，不是线上页面。</p>
-    <p class="rec">推荐：方向五 · 浅色画布，最接近现在的 n8n.io 结构，也便于泰国活动对外展示。</p>
-    <p class="sub" style="margin-top:16px"><a href="screenshots/overview.png">方案对照图</a> · <a href="logo/">Logo 方案</a> · <a href="screenshots/">全部截图</a></p>
-  </header>
-  <div class="wrap grid">
-    <a class="card" href="demo-1/">
-      <div class="thumb"><img src="screenshots/demo-1-desktop-1440.png" alt="方向一桌面预览"></div>
-      <div class="meta"><div class="tag">方向一</div><h2>同步流 · 深色</h2><p>经典深色工作流气质。账户节点经扩展汇入项目看板，适合强调「同步」这一动作。</p></div>
-    </a>
-    <a class="card" href="demo-2/">
-      <div class="thumb"><img src="screenshots/demo-2-desktop-1440.png" alt="方向二桌面预览"></div>
-      <div class="meta"><div class="tag">方向二</div><h2>产品主导 · 浅色</h2><p>沿用现有品牌色和产品截图式主视觉，改动最小，最接近可上线实现。</p></div>
-    </a>
-    <a class="card" href="demo-3/">
-      <div class="thumb"><img src="screenshots/demo-3-desktop-1440.png" alt="方向三桌面预览"></div>
-      <div class="meta"><div class="tag">方向三</div><h2>数据主视觉</h2><p>以真实消耗数字做英雄区，适合路演和销售讲解「看真数据、看真消耗」。</p></div>
-    </a>
-    <a class="card" href="demo-4/">
-      <div class="thumb"><img src="screenshots/demo-4-desktop-1440.png" alt="方向四桌面预览"></div>
-      <div class="meta"><div class="tag">方向四</div><h2>编辑体 · 克制</h2><p>衬线标题、大留白，文案先行。适合需要国际感、不想堆界面的场合。</p></div>
-    </a>
-    <a class="card rec" href="demo-5/">
-      <div class="thumb"><img src="screenshots/demo-5-desktop-1440.png" alt="方向五桌面预览"></div>
-      <div class="meta"><div class="tag">方向五 · 推荐</div><h2>浅色画布</h2><p>点阵背景与流程节点，结构对齐当前 n8n.io。主标与同步可视化同时成立。</p></div>
-    </a>
-    <a class="card" href="logo/">
-      <div class="thumb"><img src="screenshots/logo-options.png" alt="Logo 方案预览"></div>
-      <div class="meta"><div class="tag">标识</div><h2>Logo 方案</h2><p>在现行 AD 标识上加入同步元素的 3 个方案。Demo 暂用「角标同步」。</p></div>
-    </a>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="./">
+        <img src="shared/logo-badge.svg" width="28" height="28" alt="">
+        <span>AD Counter · 设计报告</span>
+      </a>
+      <nav class="topnav" aria-label="本页目录">
+        <a href="#decide">待确认</a>
+        <a href="#directions">五个方向</a>
+        <a href="#logo">Logo</a>
+        <a href="#copy">文案</a>
+        <a href="#open">待确认详述</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <p class="kicker">官网改版 · 2026-12-01</p>
+      <h1>团队倾向编辑体，<br>赶工期则走产品主导。</h1>
+      <p class="lede">五个高保真落地页可在本页内交互预览，也可新窗口打开。本报告是设计说明，不是线上产品 <a href="https://adcounter.io" rel="noopener">adcounter.io</a>。看板数字均为示例数据。各 Demo 右上角可切换 中 / EN / ไทย。</p>
+      <div class="recs">
+        <article class="rec fav">
+          <div class="tag">团队倾向</div>
+          <h2>方向四 · 编辑体</h2>
+          <p>暖纸色、衬线标题、浅色同步流。使用流程、可信与角色已做成同一语言的图形化示意。适合需要国际感、不想堆界面的场合。</p>
+        </article>
+        <article class="rec">
+          <div class="tag">最快落地</div>
+          <h2>方向二 · 产品主导</h2>
+          <p>沿用现有品牌色与「产品窗口」主视觉，信息结构最接近现站，改动最小。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="decide">
+      <h2>待确认</h2>
+      <p class="sec-lead">实现前请先定这七件事。后文有用语背景与取舍说明。</p>
+      <ol class="decide">
+        <li><span class="n">01</span><span><strong>实现方向。</strong> 四（团队倾向）或二（最快落地）？方向五对齐当前 n8n.io 浅色画布，可作为备选。</span></li>
+        <li><span class="n">02</span><span><strong>Logo。</strong> 方案 A / B / C 选哪一个？Demo 暂用 A「角标同步」。</span></li>
+        <li><span class="n">03</span><span><strong>用词。</strong> 协作空间继续叫「项目」，还是改成「产品」？GLOSSARY / ADR-0034 已改称「产品」，Demo 暂与现站一致，用「项目」。</span></li>
+        <li><span class="n">04</span><span><strong>卖点措辞。</strong> 是否保留「截图取数」原词？现稿写「插件取数」，避免把截图说成主数据管道。</span></li>
+        <li><span class="n">05</span><span><strong>泰文。</strong> 是否请母语者校对后再用于活动？</span></li>
+        <li><span class="n">06</span><span><strong>定价与邀请。</strong> 官网是否展示定价、套餐或桌面邀请弹窗？计费类界面需先确认，本轮未做。</span></li>
+        <li><span class="n">07</span><span><strong>语言。</strong> 现站只有中 / 英；Demo 加了泰文。实现里是否做成三语？</span></li>
+      </ol>
+    </section>
+
+    <section class="section" id="directions">
+      <h2>五个方向</h2>
+      <p class="sec-lead">桌面预览按 1440 宽度缩放以适配本栏，移动预览为 390 画板。可在预览框内向下滚动查看整页；方向四请看到使用流程、可信与角色。窄屏默认显示移动预览。</p>
+
+      <article class="dir featured" id="dir-4">
+        <div class="dir-head">
+          <div>
+            <div class="badge">团队倾向</div>
+            <h3>方向四 · 编辑体</h3>
+            <p class="pos">暖色纸感、衬线标题、大留白，文案先行。主标「多个投放方，一个口径。」</p>
+          </div>
+        </div>
+        <div class="preview" data-src="demo-4/?lang=zh" data-title="方向四 · 编辑体">
+          <div class="toolbar">
+            <div class="seg" role="group" aria-label="预览尺寸">
+              <button type="button" data-mode="desktop">桌面 1440</button>
+              <button type="button" data-mode="mobile">移动 390</button>
+            </div>
+            <a class="open" href="demo-4/" target="_blank" rel="noopener">新窗口打开</a>
+          </div>
+          <div class="stage"><div class="frame"><iframe title="方向四 · 编辑体" src="demo-4/?lang=zh" loading="eager"></iframe></div></div>
+        </div>
+        <ul class="points">
+          <li>浅色同步流：四个广告账户经扩展汇入产品窗，路径与 4→1 一致，含离线与暂无数据状态。</li>
+          <li>使用流程、可信、角色三块已图形化，并带克制动画；可信右卡标题为「不读取」。</li>
+          <li>中 / EN / ไทย 可切换。适合需要国际感、不想堆界面的场合。</li>
+        </ul>
+      </article>
+
+      <article class="dir" id="dir-2">
+        <div class="dir-head">
+          <div>
+            <div class="badge alt">最快落地</div>
+            <h3>方向二 · 产品主导</h3>
+            <p class="pos">沿用现有品牌色（primary #0B68BA、sky wash）和「产品窗口」主视觉，信息结构最接近现站。</p>
+          </div>
+        </div>
+        <div class="preview" data-src="demo-2/?lang=zh" data-title="方向二 · 产品主导">
+          <div class="toolbar">
+            <div class="seg" role="group" aria-label="预览尺寸">
+              <button type="button" data-mode="desktop">桌面 1440</button>
+              <button type="button" data-mode="mobile">移动 390</button>
+            </div>
+            <a class="open" href="demo-2/" target="_blank" rel="noopener">新窗口打开</a>
+          </div>
+          <div class="stage"><div class="frame"><iframe title="方向二 · 产品主导" src="demo-2/?lang=zh" loading="lazy"></iframe></div></div>
+        </div>
+        <ul class="points">
+          <li>改动最小，最接近可上线实现。</li>
+          <li>若优先赶工期，建议从这一方向开工。</li>
+        </ul>
+      </article>
+
+      <article class="dir" id="dir-5">
+        <div class="dir-head">
+          <div>
+            <div class="badge alt">备选</div>
+            <h3>方向五 · 浅色画布</h3>
+            <p class="pos">浅灰点阵、居中标题、流程节点，结构对齐当前 n8n.io。主标与同步可视化同时成立。</p>
+          </div>
+        </div>
+        <div class="preview" data-src="demo-5/?lang=zh" data-title="方向五 · 浅色画布">
+          <div class="toolbar">
+            <div class="seg" role="group" aria-label="预览尺寸">
+              <button type="button" data-mode="desktop">桌面 1440</button>
+              <button type="button" data-mode="mobile">移动 390</button>
+            </div>
+            <a class="open" href="demo-5/" target="_blank" rel="noopener">新窗口打开</a>
+          </div>
+          <div class="stage"><div class="frame"><iframe title="方向五 · 浅色画布" src="demo-5/?lang=zh" loading="lazy"></iframe></div></div>
+        </div>
+        <ul class="points">
+          <li>对齐现在的 n8n 官网结构（浅色点阵，而非早期深色橙闪）。</li>
+          <li>主标与同步可视化同时成立，也便于对外活动展示。</li>
+        </ul>
+      </article>
+
+      <article class="dir" id="dir-1">
+        <div class="dir-head">
+          <div>
+            <h3>方向一 · 同步流（深色）</h3>
+            <p class="pos">经典深色工作流气质。英雄区是「Facebook 广告账户 → 扩展同步 → 项目看板」节点，下面再跟产品示意。</p>
+          </div>
+        </div>
+        <div class="preview" data-src="demo-1/?lang=zh" data-title="方向一 · 同步流">
+          <div class="toolbar">
+            <div class="seg" role="group" aria-label="预览尺寸">
+              <button type="button" data-mode="desktop">桌面 1440</button>
+              <button type="button" data-mode="mobile">移动 390</button>
+            </div>
+            <a class="open" href="demo-1/" target="_blank" rel="noopener">新窗口打开</a>
+          </div>
+          <div class="stage"><div class="frame"><iframe title="方向一 · 同步流" src="demo-1/?lang=zh" loading="lazy"></iframe></div></div>
+        </div>
+        <ul class="points">
+          <li>适合强调「同步」这一动作。</li>
+          <li>保留深色工作流气质；当前 n8n 官网已改为浅色点阵，本方向不追随那一版。</li>
+        </ul>
+      </article>
+
+      <article class="dir" id="dir-3">
+        <div class="dir-head">
+          <div>
+            <h3>方向三 · 数据主视觉</h3>
+            <p class="pos">以大号消耗数字做英雄区，账户明细以排版方式列出。</p>
+          </div>
+        </div>
+        <div class="preview" data-src="demo-3/?lang=zh" data-title="方向三 · 数据主视觉">
+          <div class="toolbar">
+            <div class="seg" role="group" aria-label="预览尺寸">
+              <button type="button" data-mode="desktop">桌面 1440</button>
+              <button type="button" data-mode="mobile">移动 390</button>
+            </div>
+            <a class="open" href="demo-3/" target="_blank" rel="noopener">新窗口打开</a>
+          </div>
+          <div class="stage"><div class="frame"><iframe title="方向三 · 数据主视觉" src="demo-3/?lang=zh" loading="lazy"></iframe></div></div>
+        </div>
+        <ul class="points">
+          <li>适合路演、销售讲解「看真数据、看真消耗」。</li>
+          <li>页面数字均为示例，取自现站 Hero 示意，不是真实客户数据。</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section" id="logo">
+      <h2>Logo 方案</h2>
+      <p class="sec-lead">在现行 AD 标识（蓝圆角方、白共笔划 AD、D 内浅色对勾）上加入同步元素。标识色仍为 #0B68BA / #A8DCFF。下列为实时 SVG，可在浅底与深底上对比。</p>
+      <div class="logos">
+        <article class="logo-card used">
+          <div class="tag-slot"><div class="badge">方案 A · Demo 采用</div></div>
+          <div class="stages">
+            <div class="stage-mark"><img src="shared/logo-badge.svg" width="72" height="72" alt="方案 A · 角标同步，浅底"></div>
+            <div class="stage-mark dark"><img src="shared/logo-badge.svg" width="72" height="72" alt=""></div>
+          </div>
+          <div>
+            <h3>角标同步</h3>
+            <p>现行标识完整保留，右下角加同步角标。改动最小，在 16px 应用图标里仍可辨认。各 Demo 暂用此方案。</p>
+          </div>
+          <div class="word"><img src="shared/logo-badge.svg" width="24" height="24" alt="">AD Counter</div>
+        </article>
+        <article class="logo-card">
+          <div class="tag-slot"><div class="badge alt">方案 B</div></div>
+          <div class="stages">
+            <div class="stage-mark"><img src="shared/logo-checksync.svg" width="72" height="72" alt="方案 B · 对勾同步，浅底"></div>
+            <div class="stage-mark dark"><img src="shared/logo-checksync.svg" width="72" height="72" alt=""></div>
+          </div>
+          <div>
+            <h3>对勾同步</h3>
+            <p>将对勾改成「绕回后勾选」的同步箭头，取齐与同步合成一个符号。结构更一体，需习惯新形态。</p>
+          </div>
+          <div class="word"><img src="shared/logo-checksync.svg" width="24" height="24" alt="">AD Counter</div>
+        </article>
+        <article class="logo-card">
+          <div class="tag-slot"><div class="badge alt">方案 C</div></div>
+          <div class="stages">
+            <div class="stage-mark"><img src="shared/logo-orbit.svg" width="72" height="72" alt="方案 C · 环绕同步，浅底"></div>
+            <div class="stage-mark dark"><img src="shared/logo-orbit.svg" width="72" height="72" alt=""></div>
+          </div>
+          <div>
+            <h3>环绕同步</h3>
+            <p>方块外加环绕箭头，同步语义最明确。作为官网大标识有气势；小尺寸时外圈容易糊，应用图标需单独绘制。</p>
+          </div>
+          <div class="word"><img src="shared/logo-orbit.svg" width="24" height="24" alt="">AD Counter</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="copy">
+      <h2>文案约定</h2>
+      <p class="sec-lead">本轮 Demo 已按下列原则统一。实现稿请沿用，除非产品另有决定。</p>
+      <ul class="copy-notes">
+        <li>团队口头说「投手」，产品正式用语是<strong>投放方 / 项目方</strong>。官网文案一律用「投放方」，不用「投手」。现站主标题仍是「多投手的广告数据……」，这是现状问题。</li>
+        <li>杨朝伟提出的四句卖点，按设计规范收成更克制的写法（右侧为页面用语）：</li>
+      </ul>
+      <table class="copy-table">
+        <thead><tr><th>原句</th><th>页面用语</th></tr></thead>
+        <tbody>
+          <tr><td>插件截图取数，不伤号</td><td>插件取数，不伤号</td></tr>
+          <tr><td>一键自动同步，超省时</td><td>一键同步，省时</td></tr>
+          <tr><td>刷新立即取数，防篡改</td><td>刷新即取，防篡改</td></tr>
+          <tr><td>时区货币换算，省心看</td><td>时区与货币换算</td></tr>
+        </tbody>
+      </table>
+      <ul class="copy-notes">
+        <li>产品实际是「读取广告后台页面可见数据」，不是把截图当主数据管道。故「截图」没有写进标题。若销售要保留「截图取数」四字，可以再换回。</li>
+        <li>王伟斌要求的补充，写成独立可信区标题：<strong>数据无法造假，扩展不侵入 Facebook 账号。</strong> 下附三条：只读可见数据；不读 Cookie，不碰登录信息；服务端从不访问 Facebook。</li>
+        <li>主标题采用杨朝伟的卖点「一键同步 Facebook 多账户数据」；方向三、四各有一句更贴该方向气质的变体（方向四为「多个投放方，一个口径。」）。</li>
+        <li>页面数字（2,320.97 等）均为示例数据，取自现站 Hero 示意，不是真实客户数据。</li>
+      </ul>
+    </section>
+
+    <section class="section" id="open">
+      <h2>待确认详述</h2>
+      <p class="sec-lead">与文首清单相同，此处补上判断依据，便于讨论。</p>
+      <ol class="decide">
+        <li><span class="n">01</span><span><strong>用哪一个方向做实现稿？</strong> 团队倾向方向四。若优先赶工期，方向二最接近现有站点。方向五便于对齐当前 n8n.io、对外活动展示。</span></li>
+        <li><span class="n">02</span><span><strong>Logo 用 A / B / C 哪一个？</strong> Demo 暂用 A。若采用 C，应用内 favicon 需要单独绘制 16 / 32 像素版本。</span></li>
+        <li><span class="n">03</span><span><strong>官网协作空间继续叫「项目」，还是改成「产品」？</strong> GLOSSARY / ADR-0034 已改称「产品」（旧称「项目」）。Demo 暂与现站一致。</span></li>
+        <li><span class="n">04</span><span><strong>卖点是否保留「截图取数」原词？</strong> 现稿未写入标题，以免说死实现。</span></li>
+        <li><span class="n">05</span><span><strong>泰文是否请母语者校对后再用于活动？</strong> Demo 已提供切换，但不宜在校对前直接投放。</span></li>
+        <li><span class="n">06</span><span><strong>桌面邀请弹窗、定价或套餐是否出现在官网？</strong> 计费类界面需先确认，本轮未做。</span></li>
+        <li><span class="n">07</span><span><strong>实现里是否做成中 / 英 / 泰三语？</strong> 现站只有中 / 英；本轮 Demo 加了泰文，语言选择写在链接参数里。</span></li>
+      </ol>
+    </section>
+
+    <footer class="foot">
+      <p>设计稿预览站，不是线上产品。五个方向均可在本页预览，或新窗口打开。</p>
+      <p>对照来源：https://adcounter.io。文案统一使用<span style="white-space:nowrap">「投放方 / 项目方」</span>。</p>
+    </footer>
   </div>
-  <footer class="wrap">文案统一使用「投放方 / 项目方」，不用「投手」。语言切换在每个 Demo 页右上角。</footer>
+  <script>
+    (function () {
+      const DESKTOP = { w: 1440, h: 900 };
+      const MOBILE = { w: 390, h: 780 };
+
+      function preferredMode() {
+        return window.matchMedia('(max-width: 720px)').matches ? 'mobile' : 'desktop';
+      }
+
+      function fit(preview) {
+        const stage = preview.querySelector('.stage');
+        const frame = preview.querySelector('.frame');
+        const iframe = preview.querySelector('iframe');
+        if (!stage || !frame || !iframe) return;
+        const mode = preview.dataset.mode || 'desktop';
+        const size = mode === 'mobile' ? MOBILE : DESKTOP;
+        iframe.style.width = size.w + 'px';
+        iframe.style.height = size.h + 'px';
+        iframe.setAttribute('width', String(size.w));
+        iframe.setAttribute('height', String(size.h));
+        const avail = stage.clientWidth;
+        const scale = Math.min(1, avail / size.w);
+        const padY = mode === 'mobile' && scale >= 0.99 ? 24 : 0;
+        frame.style.width = size.w + 'px';
+        frame.style.height = size.h + 'px';
+        frame.style.transform = 'scale(' + scale + ')';
+        frame.style.marginTop = padY + 'px';
+        const leftover = avail - size.w * scale;
+        frame.style.marginLeft = leftover > 1 ? leftover / 2 + 'px' : '0';
+        stage.style.height = size.h * scale + padY * 2 + 'px';
+      }
+
+      function setMode(preview, mode) {
+        preview.dataset.mode = mode;
+        preview.querySelectorAll('.seg button').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode));
+        });
+        fit(preview);
+      }
+
+      document.querySelectorAll('.preview').forEach(function (preview) {
+        setMode(preview, preferredMode());
+        preview.querySelectorAll('.seg button').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setMode(preview, btn.dataset.mode);
+          });
+        });
+      });
+
+      if (typeof ResizeObserver === 'function') {
+        const ro = new ResizeObserver(function () {
+          document.querySelectorAll('.preview').forEach(fit);
+        });
+        document.querySelectorAll('.preview .stage').forEach(function (stage) {
+          ro.observe(stage);
+        });
+      } else {
+        window.addEventListener('resize', function () {
+          document.querySelectorAll('.preview').forEach(fit);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
