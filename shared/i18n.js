@@ -23,7 +23,7 @@ export const I18N = {
     en: 'Bring ad data from multiple delivery teams into one project, with shared currency and time zone settings.',
     th: 'รวบรวมข้อมูลโฆษณาจากหลายฝ่ายลงโฆษณา มาดู เปรียบเทียบ และแชร์ในโปรเจกต์เดียว ด้วยสกุลเงินและเขตเวลาเดียวกัน'
   },
-  hero_title_editorial: { zh: '多个投放方，一个口径。', en: 'Many delivery teams. One reporting standard.', th: 'หลายฝ่ายลงโฆษณา มาตรฐานการดูข้อมูลเดียว' },
+  hero_title_editorial: { zh: '多个投放方，<br>一个口径。', en: 'Many delivery teams.<br>One reporting standard.', th: 'หลายฝ่ายลงโฆษณา<br>มาตรฐานการดูข้อมูลเดียว' },
   hero_body_editorial: {
     zh: '把不同 Facebook 个号下的广告数据，同步到一个项目里看清楚。',
     en: 'Sync ad data from different Facebook profiles into one project, and see it clearly.',

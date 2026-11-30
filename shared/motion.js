@@ -209,20 +209,60 @@ function mountFlow(root, sources, hub, dest) {
     const h = pointOf(hub, root);
     const d = dest ? pointOf(dest, root) : null;
     const paths = [];
-    sources.forEach((src, i) => {
-      const s = pointOf(src, root);
-      const start = { x: src.getBoundingClientRect().right - r.left, y: s.y };
-      const mid = { x: (start.x + h.x) / 2, y: start.y };
-      const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      p.setAttribute("d", `M ${start.x} ${start.y} C ${mid.x} ${start.y}, ${mid.x} ${h.y}, ${h.x} ${h.y}`);
-      p.setAttribute("class", "track");
-      svg.appendChild(p);
-      paths.push(p);
+    const stacked = sources.length > 0 && sources.every((src) => {
+      const sr = src.getBoundingClientRect();
+      const hr = hub.getBoundingClientRect();
+      return sr.bottom <= hr.top + 12;
     });
-    if (d) {
-      const start = { x: hub.getBoundingClientRect().right - r.left, y: h.y };
+    const curveH = (start, end) => {
+      const midX = (start.x + end.x) / 2;
+      return `M ${start.x} ${start.y} C ${midX} ${start.y}, ${midX} ${end.y}, ${end.x} ${end.y}`;
+    };
+    const curveV = (start, end) => {
+      const midY = (start.y + end.y) / 2;
+      return `M ${start.x} ${start.y} C ${start.x} ${midY}, ${end.x} ${midY}, ${end.x} ${end.y}`;
+    };
+    if (stacked) {
+      const railX = Math.min(
+        r.width - 8,
+        Math.max(...sources.map((src) => src.getBoundingClientRect().right - r.left)) + 18,
+      );
+      const hubTop = { x: h.x, y: hub.getBoundingClientRect().top - r.top };
+      sources.forEach((src) => {
+        const sr = src.getBoundingClientRect();
+        const start = { x: sr.right - r.left, y: sr.top - r.top + sr.height / 2 };
+        const via = { x: railX, y: start.y };
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute(
+          "d",
+          `M ${start.x} ${start.y} L ${via.x} ${via.y} L ${via.x} ${hubTop.y - 20} Q ${via.x} ${hubTop.y}, ${hubTop.x} ${hubTop.y}`,
+        );
+        p.setAttribute("class", "track");
+        svg.appendChild(p);
+        paths.push(p);
+      });
+    } else {
+      sources.forEach((src) => {
+        const sr = src.getBoundingClientRect();
+        const start = { x: sr.right - r.left, y: sr.top - r.top + sr.height / 2 };
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("d", curveH(start, { x: h.x, y: h.y }));
+        p.setAttribute("class", "track");
+        svg.appendChild(p);
+        paths.push(p);
+      });
+    }
+    if (d && dest) {
+      const hr = hub.getBoundingClientRect();
+      const dr = dest.getBoundingClientRect();
+      const start = stacked
+        ? { x: h.x, y: hr.bottom - r.top }
+        : { x: hr.right - r.left, y: h.y };
+      const end = stacked
+        ? { x: dr.left - r.left + dr.width / 2, y: dr.top - r.top }
+        : { x: dr.left - r.left, y: d.y };
       const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      p.setAttribute("d", `M ${start.x} ${start.y} C ${(start.x + d.x) / 2} ${start.y}, ${(start.x + d.x) / 2} ${d.y}, ${dest.getBoundingClientRect().left - r.left} ${d.y}`);
+      p.setAttribute("d", stacked ? curveV(start, end) : curveH(start, end));
       p.setAttribute("class", "track");
       svg.appendChild(p);
       paths.push(p);
@@ -264,7 +304,8 @@ function syncFlows() {
   if (flow) {
     const nodes = [...flow.querySelectorAll(".flow-col .node")];
     const hub = flow.querySelector(".node.hub");
-    const dest = [...flow.querySelectorAll(":scope > .node")].find((n) => !n.classList.contains("hub"));
+    const dest = flow.querySelector(".node.dest, :scope > .product")
+      || [...flow.querySelectorAll(":scope > .node")].find((n) => !n.classList.contains("hub"));
     mountFlow(flow, nodes, hub, dest);
   }
   const board = document.querySelector(".canvas-board");
