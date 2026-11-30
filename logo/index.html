@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AD Counter · Logo 方案</title>
+  <link rel="stylesheet" href="../shared/fonts.css">
+  <style>
+    :root { --ink:#171717; --muted:#60646c; --line:#e6e7ea; --paper:#f7f7f8; --blue:#0B68BA; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, "Noto Sans Thai", sans-serif; color:var(--ink); background:#fff; }
+    .sheet { width:1440px; margin:0 auto; padding:64px 72px 80px; }
+    header { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; padding-bottom:28px; border-bottom:1px solid var(--line); }
+    h1 { margin:0; font-size:28px; letter-spacing:-.02em; }
+    .sub { color:var(--muted); font-size:14px; line-height:1.55; max-width:640px; }
+    .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:40px; }
+    article { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:28px 24px 24px; display:flex; flex-direction:column; align-items:center; min-height:420px; }
+    .stage { height:180px; display:flex; align-items:center; justify-content:center; width:100%; }
+    .stage img { width:112px; height:112px; }
+    .stage.dark { background:#0B1020; border-radius:12px; width:100%; }
+    h2 { margin:20px 0 6px; font-size:16px; letter-spacing:-.01em; }
+    p { margin:0; text-align:center; color:var(--muted); font-size:13px; line-height:1.6; }
+    .word { margin-top:20px; display:flex; align-items:center; gap:10px; font-weight:600; font-size:16px; letter-spacing:-.02em; }
+    .word img { width:28px; height:28px; }
+    .note { margin-top:40px; color:var(--muted); font-size:13px; line-height:1.6; }
+    .tag { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); font-weight:600; }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header>
+      <div>
+        <div class="tag">Logo options</div>
+        <h1>在现有 AD 标识上加入同步元素</h1>
+      </div>
+      <p class="sub">现有标识：蓝色圆角方块、白色共笔划 AD、D 内浅色对勾（表示数据取齐、校验通过）。以下 3 个方案都保留这一识别，只增加“同步”语义。</p>
+    </header>
+    <div class="grid">
+      <article>
+        <div class="tag">现行</div>
+        <div class="stage"><img src="../shared/logo-current.svg" alt="现行标识"></div>
+        <div class="stage dark"><img src="../shared/logo-current.svg" alt=""></div>
+        <h2>现行标识</h2>
+        <p>AD 共笔划 + 对勾。识别度最高，不含同步含义。</p>
+        <div class="word"><img src="../shared/logo-current.svg" alt="">AD Counter</div>
+      </article>
+      <article>
+        <div class="tag">方案 A · 推荐</div>
+        <div class="stage"><img src="../shared/logo-badge.svg" alt="角标同步"></div>
+        <div class="stage dark"><img src="../shared/logo-badge.svg" alt=""></div>
+        <h2>角标同步</h2>
+        <p>保留完整现行标识，右下角加同步角标。改动最小，在 16px 应用图标里仍可辨认。</p>
+        <div class="word"><img src="../shared/logo-badge.svg" alt="">AD Counter</div>
+      </article>
+      <article>
+        <div class="tag">方案 B</div>
+        <div class="stage"><img src="../shared/logo-checksync.svg" alt="对勾同步"></div>
+        <div class="stage dark"><img src="../shared/logo-checksync.svg" alt=""></div>
+        <h2>对勾同步</h2>
+        <p>将对勾改成“绕回后勾选”的同步箭头，取齐与同步合成一个符号。结构更一体，需习惯新形态。</p>
+        <div class="word"><img src="../shared/logo-checksync.svg" alt="">AD Counter</div>
+      </article>
+      <article>
+        <div class="tag">方案 C</div>
+        <div class="stage"><img src="../shared/logo-orbit.svg" alt="环绕同步"></div>
+        <div class="stage dark"><img src="../shared/logo-orbit.svg" alt=""></div>
+        <h2>环绕同步</h2>
+        <p>在方块外增加环绕箭头，同步语义最明确。作为官网大标识有气势，小尺寸时外圈容易糊。</p>
+        <div class="word"><img src="../shared/logo-orbit.svg" alt="">AD Counter</div>
+      </article>
+    </div>
+    <p class="note">Demo 页面暂用方案 A（角标同步）。应用内 favicon 若采用方案 C，需要单独绘制 16/32 像素版本。标识色仍为 primary #0B68BA 与 brand-check #A8DCFF。</p>
+  </div>
+</body>
+</html>

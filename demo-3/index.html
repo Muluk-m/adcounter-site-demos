@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="metrics">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AD Counter · 数据主视觉</title>
+  <link rel="icon" href="../shared/logo-badge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/fonts.css">
+  <link rel="stylesheet" href="../shared/motion.css">
+  <style>
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{
+  font-family: Inter, "Noto Sans Thai", sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-lang="th"], html[data-lang="th"] body{
+  font-family: "Noto Sans Thai", Inter, sans-serif;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.num{font-family:"JetBrains Mono", ui-monospace, monospace;font-variant-numeric:tabular-nums}
+.wrap{width:min(1120px, calc(100% - 48px));margin:0 auto}
+.demo-banner{
+  margin:0;padding:8px 16px;text-align:center;font-size:12px;letter-spacing:.02em;
+  background:var(--banner-bg, #0B68BA);color:var(--banner-fg, #fff);
+}
+.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:var(--nav-bg);border-bottom:1px solid var(--nav-line)}
+.nav-inner{width:min(1120px, calc(100% - 48px));margin:0 auto;height:64px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:-.02em;flex-shrink:0}
+.brand img{width:28px;height:28px}
+.nav-links{display:flex;align-items:center;gap:4px;flex:1}
+.nav-links a{padding:8px 10px;border-radius:8px;font-size:14px;color:var(--muted);min-height:40px;display:inline-flex;align-items:center}
+.nav-links a:hover{color:var(--fg);background:var(--hover)}
+.nav-end{display:flex;align-items:center;gap:8px;margin-left:auto}
+.lang{display:flex;align-items:center;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--chip-bg)}
+.lang-btn{padding:0 10px;height:30px;border-radius:999px;font-size:12px;color:var(--muted);min-width:40px}
+.lang-btn.is-active{background:var(--chip-active-bg);color:var(--chip-active-fg);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border-radius:8px;font-size:14px;font-weight:600;letter-spacing:-.01em;min-height:40px;white-space:nowrap}
+.btn.lg{height:44px;padding:0 18px;min-height:44px}
+.btn.primary{background:var(--primary);color:var(--primary-fg)}
+
+.btn.ghost{color:var(--fg);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--hover)}
+html[data-lang="zh"] p,html[data-lang="zh"] .lede,html[data-lang="zh"] li{
+  line-break:strict;word-break:keep-all;
+}
+.lang{flex-shrink:0;overflow:visible}
+.lang-btn{padding:0 11px;min-width:44px}
+.section{padding:88px 0}
+.kicker{margin:0 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.15;margin:0}
+h2{font-size:clamp(28px, 3.4vw, 40px);font-weight:600;max-width:18em}
+.points-grid,.role-grid,.steps{display:grid;gap:16px;margin-top:32px}
+.points-grid{grid-template-columns:repeat(4,1fr)}
+.role-grid{grid-template-columns:1fr 1fr}
+.steps{grid-template-columns:repeat(4,1fr)}
+.point,.step,.role{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.point-icon,.role-icon,.trust-icon,.step-num{
+  width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  background:var(--icon-bg);color:var(--icon-fg);margin-bottom:14px
+}
+.step-num{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600}
+.point h3,.step h3,.role h3{font-size:16px;margin-bottom:6px}
+.point p,.step p,.role p,.lede,.fine{color:var(--muted);margin:0;font-size:14px}
+.role ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.role li{position:relative;padding-left:16px;font-size:14px}
+.role li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--primary)}
+.trust-inner{text-align:center;max-width:800px;margin:0 auto}
+.trust-inner .trust-icon{margin:0 auto 16px}
+.trust-inner .lede{margin-top:12px}
+.trust-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;padding:0;margin:24px 0 0}
+.trust-list li{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip-bg);font-size:13px;min-height:40px;display:inline-flex;align-items:center}
+.close-inner{text-align:center}
+.close-inner img{margin:0 auto 16px}
+.close-inner p{margin:10px auto 0;max-width:28em;color:var(--muted)}
+.cta-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.footer{border-top:1px solid var(--line);padding:48px 0 28px;background:var(--footer-bg, var(--bg))}
+.footer-inner{display:grid;grid-template-columns:1.4fr .6fr .6fr;gap:32px}
+.footer-brand p{margin:12px 0 0;font-size:14px;color:var(--muted);max-width:28em}
+.footer-brand .fine{margin-top:8px;font-size:13px}
+.footer-col{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.footer-col h4{margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.footer-col a{font-size:14px;min-height:32px;display:inline-flex;align-items:center}
+.footer-copy{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.product{margin:0}
+.browser{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow, 0 16px 48px rgba(16,24,40,.08))}
+.browser-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bar, var(--card))}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.url{margin-left:8px;font-size:12px;color:var(--muted);font-family:"JetBrains Mono",monospace;background:var(--chip-bg);padding:2px 8px;border-radius:6px}
+.caption{margin-left:auto;font-size:11px;color:var(--muted);letter-spacing:.04em}
+.dash{padding:16px 16px 8px}
+.dash-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
+.dash-title{font-weight:600;font-size:14px}
+.dash-meta{font-size:11px;color:var(--muted);margin-top:2px}
+.updated{font-size:12px;padding:6px 10px;border-radius:999px;background:var(--chip-bg);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:8px}
+.metrics div{padding:10px 12px;border-right:1px solid var(--line)}
+.metrics div:last-child{border-right:0}
+.metrics dt{font-size:11px;color:var(--muted)}
+.metrics dd{margin:2px 0 0;font-size:18px;font-weight:500;letter-spacing:-.03em}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 4px;border-top:1px solid var(--line);font-size:13px}
+.row-main{min-width:0}
+.row-main strong{display:block;font-weight:600}
+.row-main span{color:var(--muted);font-size:12px}
+.rows .num{text-align:right;width:4.8em}
+.rows .num.muted{color:var(--muted)}
+.st{font-size:11px;padding:3px 8px;border-radius:999px;text-align:center;white-space:nowrap}
+.st.ok{background:#e9f7ef;color:#137a44}
+.st.fail{background:#fff3dc;color:#9a5800}
+.st.run{background:#e6f2fc;color:#0b68ba}
+.st.empty{background:#f0f0f3;color:#60646c}
+@media (max-width: 900px){
+  .nav-links{display:none}
+  .points-grid,.steps,.role-grid,.footer-inner{grid-template-columns:1fr 1fr}
+  .section{padding:64px 0}
+  .metrics dd{font-size:16px}
+}
+@media (max-width: 640px){
+  .wrap,.nav-inner{width:calc(100% - 32px)}
+  .btn.ghost[href*="login"]{display:none}
+  .points-grid,.steps,.role-grid,.footer-inner{grid-template-columns:1fr}
+  h2{font-size:26px}
+  .rows li{grid-template-columns:1fr auto;gap:6px 12px}
+  .rows .st{grid-column:1/-1;justify-self:start}
+  .dash-head{flex-direction:column}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{width:100%}
+  .lang-btn{padding:0 8px}
+}
+
+
+:root{
+  --bg:#F4F1EA; --fg:#111111; --muted:#5C574E; --line:#E2DCD0;
+  --card:#FFFdf8; --nav-bg:rgba(244,241,234,.9); --nav-line:#E2DCD0;
+  --primary:#0B68BA; --primary-fg:#fff; --hover:#EBE6DB;
+  --chip-bg:#EBE6DB; --chip-active-bg:#111; --chip-active-fg:#F4F1EA;
+  --icon-bg:#111; --icon-fg:#F4F1EA; --bar:#F4F1EA;
+  --banner-bg:#111; --banner-fg:#F4F1EA;
+  --footer-bg:#111; 
+}
+.footer,.footer a,.footer h4,.footer .fine,.footer-copy,.footer-brand p{color:#C8C2B6}
+.footer{--line:#2A2A2A;--muted:#C8C2B6;--fg:#F4F1EA}
+.footer .brand{color:#F4F1EA}
+body{background:var(--bg)}
+h1,h2{font-family:"Inter Tight", Inter, "Noto Sans Thai", sans-serif;letter-spacing:-.045em}
+html[data-lang="th"] h1, html[data-lang="th"] h2{font-family:"Noto Sans Thai", "Inter Tight", sans-serif}
+.hero{padding:56px 0 24px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+.hero-copy{min-width:0;padding-right:12px}
+.hero-copy h1{max-width:8em}
+.mega{font-family:"JetBrains Mono",monospace;font-size:clamp(64px, 9vw, 120px);font-weight:500;letter-spacing:-.06em;line-height:0.9;color:#111}
+.mega-label{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:14px;color:var(--muted)}
+.mega-label b{color:#111;font-weight:600}
+.accounts{display:grid;gap:0;border-top:1px solid #111}
+.accounts li{display:grid;grid-template-columns:1fr auto;padding:14px 0;border-bottom:1px solid #111;font-size:16px;list-style:none}
+.accounts{margin:0;padding:0}
+.accounts .num{font-size:18px}
+.hero-copy h1{font-size:clamp(36px,4.4vw,56px);max-width:12ch;margin-bottom:16px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.points{background:#111;color:#F4F1EA;--muted:#C8C2B6;--card:#1A1A1A;--line:#2A2A2A;--icon-bg:#F4F1EA;--icon-fg:#111}
+.points h2{color:#fff;max-width:12ch}
+.point{background:#1A1A1A}
+.trust{background:#0B68BA;color:#fff;--muted:#c5dff5;--line:rgba(255,255,255,.2);--chip-bg:rgba(255,255,255,.1);--icon-bg:#fff;--icon-fg:#0B68BA}
+.section.how,.section.roles,.section.close{background:var(--bg)}
+@media (max-width:800px){
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .mega{font-size:64px}
+}
+
+  
+.lang-btn[data-lang="th"]{min-width:56px;padding:0 12px;overflow:visible;white-space:nowrap;font-family:"Noto Sans Thai",sans-serif;font-size:13px}
+.lang,.nav-end,.nav-inner{overflow:visible}
+
+  </style>
+</head>
+<body>
+
+  <p class="demo-banner" data-i18n="demo_label">官网改版 Demo，非线上页面</p>
+  <header class="nav ">
+    <div class="nav-inner">
+      
+      <a class="brand" href="./" data-i18n-aria="nav_home">
+        <img src="../shared/logo-badge.svg" width="28" height="28" alt="">
+        <span>AD Counter</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features" data-i18n="nav_features">功能</a>
+        <a href="#how" data-i18n="nav_how">使用流程</a>
+        <a href="#trust" data-i18n="nav_security">安全</a>
+        <a href="https://adcounter.io/download" data-i18n="nav_extension">下载扩展</a>
+      </nav>
+      <div class="nav-end">
+        
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="zh" title="中文">中</button>
+        <button type="button" class="lang-btn" data-lang="en" title="English">EN</button>
+        <button type="button" class="lang-btn" data-lang="th">ไทย</button>
+      </div>
+        <a class="btn ghost" href="https://app.adcounter.io/login" data-i18n="nav_login">登录</a>
+        <a class="btn primary" href="https://app.adcounter.io/register" data-i18n="nav_start">开始使用</a>
+      </div>
+    </div>
+  </header><main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 data-i18n-html="hero_title_metrics">看清每一个账户的<br>真实消耗</h1>
+          <p class="lede" data-i18n="hero_body_metrics" style="color:var(--muted);margin:0;font-size:17px;max-width:28em">一键同步多个 Facebook 广告账户，按项目币种和时区统一查看。</p>
+          <div class="hero-actions">
+            <a class="btn primary lg" href="https://app.adcounter.io/register" data-i18n="nav_start">开始使用</a>
+            <a class="btn ghost lg" href="https://adcounter.io/download" data-i18n="nav_extension">下载扩展</a>
+          </div>
+        </div>
+        <div>
+          <div class="mega">2,320.97</div>
+          <div class="mega-label">
+            <span data-i18n="mock_spend">已花费金额</span>
+            <b>USD</b>
+            <span>4 <span data-i18n="accounts_n">个广告账户</span></span>
+            <span class="num" data-i18n="mock_updated">已更新于 11-06 16:25</span>
+          </div>
+          <p class="fine" style="margin:8px 0 16px" data-i18n="mock_caption">示例数据</p>
+          <ul class="accounts">
+            <li><span>SEA-Shop-03 · 陈晓</span><span class="num">1,084.60</span></li>
+            <li><span>SEA-Shop-07 · 林一帆</span><span class="num">824.00</span></li>
+            <li><span>SEA-Beauty-01 · 王子豪</span><span class="num">412.37</span></li>
+            <li><span>TH-Fashion-02 · 陈晓</span><span class="num" style="color:var(--muted)">—</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section points">
+      <div class="wrap">
+        <p class="kicker" data-i18n="points_kicker">为什么用 AD Counter</p>
+        <h2 data-i18n="points_title">同步快，数据真，口径一致</h2>
+        <div class="points-grid">
+        <article class="point">
+          <div class="point-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="16" rx="2"/><path d="M7 9h6M7 13h4"/><path d="M17 8.5 A4.5 4.5 0 1 1 17 17.2"/><path d="M17 8.5l-1.6 1.2"/></svg></div>
+          <h3 data-i18n="p1_title">插件取数，不伤号</h3>
+          <p data-i18n="p1_body">读取广告后台可见数据，不操作广告、不改设置。</p>
+        </article>
+        <article class="point">
+          <div class="point-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h10"/><path d="M11 7l5 5-5 5"/><rect x="16" y="6" width="4" height="12" rx="1.2"/></svg></div>
+          <h3 data-i18n="p2_title">一键同步，省时</h3>
+          <p data-i18n="p2_body">批量同步多个广告账户，结果逐条可见。</p>
+        </article>
+        <article class="point">
+          <div class="point-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8a8 8 0 1 1-1 4"/><path d="M4.5 8V4.5M4.5 8H8"/><path d="M9.5 12.5l2 2 4-4.5"/></svg></div>
+          <h3 data-i18n="p3_title">刷新即取，防篡改</h3>
+          <p data-i18n="p3_body">以取数当时的页面数据为准，即时拉取。</p>
+        </article>
+        <article class="point">
+          <div class="point-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v2.5M12 17.5V20M4 12h2.5M17.5 12H20"/><path d="M8 12h8"/><path d="M12 8.5c1.8 0 3 1.6 3 3.5s-1.2 3.5-3 3.5-3-1.6-3-3.5 1.2-3.5 3-3.5z"/></svg></div>
+          <h3 data-i18n="p4_title">时区与货币换算</h3>
+          <p data-i18n="p4_body">按项目币种和时区统一查看。</p>
+        </article>
+        </div>
+      </div>
+    </section>
+    <section id="how" class="section how">
+      <div class="wrap">
+        <p class="kicker" data-i18n="how_kicker">使用流程</p>
+        <h2 data-i18n="how_title">从同步到查看，四步完成</h2>
+        <div class="steps">
+        <article class="step">
+          <div class="step-num">01</div>
+          <h3 data-i18n="how1_title">创建项目</h3>
+          <p data-i18n="how1_body">设置币种和时区，邀请投放方上传、项目方查看。</p>
+        </article>
+        <article class="step">
+          <div class="step-num">02</div>
+          <h3 data-i18n="how2_title">安装扩展、绑定个号</h3>
+          <p data-i18n="how2_body">在浏览器登录 Facebook，由扩展发现可访问的广告账户。</p>
+        </article>
+        <article class="step">
+          <div class="step-num">03</div>
+          <h3 data-i18n="how3_title">分配账户并同步</h3>
+          <p data-i18n="how3_body">把广告账户分配到项目，一键同步数据。</p>
+        </article>
+        <article class="step">
+          <div class="step-num">04</div>
+          <h3 data-i18n="how4_title">查看与分享</h3>
+          <p data-i18n="how4_body">按统一口径比较，生成快照分享。</p>
+        </article>
+        </div>
+      </div>
+    </section>
+    <section id="trust" class="section trust">
+      <div class="wrap trust-inner">
+        <div class="trust-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6.2v5.4c0 4 2.8 7.3 7 8.4 4.2-1.1 7-4.4 7-8.4V6.2L12 3.5z"/><path d="M9 12.2l2.1 2.1L15.5 10"/></svg></div>
+        <p class="kicker" data-i18n="trust_kicker">数据可信</p>
+        <h2 data-i18n-html="trust_title">数据无法造假，扩展不侵入 Facebook 账号</h2>
+        <p class="lede" data-i18n="trust_body">扩展只读页面可见的业务数据，不读取 Cookie，不上传登录信息；服务端不访问 Facebook。</p>
+        <ul class="trust-list">
+          <li data-i18n="trust_1">只读可见数据</li>
+          <li data-i18n="trust_2">不读 Cookie，不碰登录信息</li>
+          <li data-i18n="trust_3">服务端从不访问 Facebook</li>
+        </ul>
+      </div>
+    </section>
+    <section id="roles" class="section roles">
+      <div class="wrap">
+        <p class="kicker" data-i18n="roles_kicker">两种身份</p>
+        <h2 data-i18n="roles_title">项目方查看，投放方同步</h2>
+        <div class="role-grid">
+          <article class="role">
+            <div class="role-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11V10.5"/><path d="M10 20v-6h4v6"/></svg></div>
+            <h3 data-i18n="role_adv_title">项目方</h3>
+            <p data-i18n="role_adv_body">无需安装扩展，按项目口径查看多个投放方的数据，并分享快照。</p>
+            <ul>
+              <li data-i18n="role_adv_point1">按项目币种和时区查看</li>
+              <li data-i18n="role_adv_point2">比较多个投放方的数据</li>
+              <li data-i18n="role_adv_point3">生成快照并分享</li>
+            </ul>
+          </article>
+          <article class="role">
+            <div class="role-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5v3c0 .6.4 1 1 1h2l3.2 3.6c.4.4 1 .1 1-.5V6.4c0-.6-.6-.9-1-.5L7 9.5H5c-.6 0-1 .4-1 1z"/><path d="M14.5 9.2a4.2 4.2 0 0 1 0 5.6"/><path d="M16.7 7.2a7 7 0 0 1 0 9.6"/></svg></div>
+            <h3 data-i18n="role_buy_title">投放方</h3>
+            <p data-i18n="role_buy_body">在自己的浏览器里同步广告账户，上传到项目。</p>
+            <ul>
+              <li data-i18n="role_buy_point1">绑定本人 Facebook 个号</li>
+              <li data-i18n="role_buy_point2">一键同步已分配的广告账户</li>
+              <li data-i18n="role_buy_point3">登录信息留在自己的浏览器</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section close">
+      <div class="wrap close-inner">
+        <img src="../shared/logo-badge.svg" width="48" height="48" alt="">
+        <h2 data-i18n="close_title">把多账户数据同步到一个项目</h2>
+        <p data-i18n="close_body">创建项目并邀请投放方，按同一口径查看广告数据。</p>
+        <div class="cta-row">
+          <a class="btn primary lg" href="https://app.adcounter.io/register" data-i18n="nav_start">开始使用</a>
+          <a class="btn ghost lg" href="https://adcounter.io/download" data-i18n="nav_extension">下载扩展</a>
+        </div>
+      </div>
+    </section></main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        
+      <a class="brand" href="./" data-i18n-aria="nav_home">
+        <img src="../shared/logo-badge.svg" width="28" height="28" alt="">
+        <span>AD Counter</span>
+      </a>
+        <p data-i18n="footer_blurb">多个投放方、多个 Facebook 个号的广告数据，汇到一个项目里看清楚。</p>
+        <p class="fine" data-i18n="footer_note">投放方在自己的浏览器里取数，AD Counter 不接触 Facebook 登录信息。</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_product">产品</h4>
+        <a href="https://app.adcounter.io/register" data-i18n="nav_start">开始使用</a>
+        <a href="https://app.adcounter.io/login" data-i18n="nav_login">登录</a>
+        <a href="https://adcounter.io/download" data-i18n="nav_extension">下载扩展</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_privacy">隐私政策</h4>
+        <a href="https://adcounter.io/privacy" data-i18n="footer_privacy">隐私政策</a>
+        <a href="https://adcounter.io/terms" data-i18n="footer_terms">服务条款</a>
+      </div>
+    </div>
+    <div class="wrap footer-copy" data-i18n="footer_copy">© 2026 AD Counter</div>
+  </footer>
+
+  <script type="module">
+    import { initI18n } from '../shared/i18n.js';
+    import { initMotion } from '../shared/motion.js';
+    initI18n();
+    initMotion();
+  </script>
+</body>
+</html>

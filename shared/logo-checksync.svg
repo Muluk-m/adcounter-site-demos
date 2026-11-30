@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="AD Counter · 对勾同步">
+  <rect width="32" height="32" rx="7.5" fill="#0B68BA"/>
+  <path d="M5.8 25 12.2 7h3.6V25M8.6 18.6h7.2M15.8 7h2.4a9 9 0 0 1 0 18h-2.4" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M26.2 12.6c2.7.6 4.4 3.3 3.6 6.1-.6 2.2-2.6 3.6-4.8 3.6" fill="none" stroke="#A8DCFF" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M25 22.3l1.8 2 3.6-4.4" fill="none" stroke="#A8DCFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>
