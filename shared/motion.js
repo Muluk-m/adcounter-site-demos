@@ -48,7 +48,7 @@ function tagReveals() {
     el.style.setProperty("--d", "160ms");
   });
   document.querySelectorAll(".section").forEach((sec) => {
-    const bits = sec.querySelectorAll(".kicker, h2, .lede, .point, .step, .role, .trust-list, .trust-icon, .close-inner > *");
+    const bits = sec.querySelectorAll(".kicker, h2, .lede, .point, .step, .role, .trust-list, .trust-icon, .close-inner > *, .how-station, .trust-pane, .role-scene");
     bits.forEach((el, i) => {
       el.classList.add("reveal");
       el.style.setProperty("--d", `${i * 70}ms`);
@@ -301,7 +301,7 @@ function mountFlow(root, sources, hub, dest) {
 
 function syncFlows() {
   const flow = document.querySelector(".flow");
-  if (flow) {
+  if (flow && flow.getAttribute("data-engine") !== "editorial") {
     const nodes = [...flow.querySelectorAll(".flow-col .node")];
     const hub = flow.querySelector(".node.hub");
     const dest = flow.querySelector(".node.dest, :scope > .product")

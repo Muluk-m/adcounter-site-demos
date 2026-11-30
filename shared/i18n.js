@@ -109,7 +109,21 @@ export const I18N = {
   sync_ready: { zh: '可取数', en: 'Ready', th: 'พร้อมดึงข้อมูล' },
   sync_offline: { zh: '离线', en: 'Offline', th: 'ออฟไลน์' },
   currency_note: { zh: '币种只在口径中出现一次，数值不再重复单位。', en: 'Currency appears once in the report settings. Values show numbers only.', th: 'สกุลเงินแสดงครั้งเดียวในการตั้งค่า ตัวเลขไม่ซ้ำหน่วย' },
+  mini_new_project: { zh: '新项目', en: 'New project', th: 'โปรเจกต์ใหม่' },
+  mini_currency: { zh: '币种', en: 'Currency', th: 'สกุลเงิน' },
+  mini_timezone: { zh: '时区', en: 'Time zone', th: 'เขตเวลา' },
+  mini_invite: { zh: '邀请投放方', en: 'Invite delivery team', th: 'เชิญฝ่ายลงโฆษณา' },
+  mini_discover: { zh: '发现可访问账户', en: 'Accounts found', th: 'พบบัญชีที่เข้าถึงได้' },
+  mini_assign: { zh: '分配到项目', en: 'Assign to project', th: 'กำหนดเข้าโปรเจกต์' },
+  mini_sync: { zh: '同步', en: 'Sync', th: 'ซิงก์' },
+  mini_snapshot: { zh: '快照', en: 'Snapshot', th: 'สแนปช็อต' },
+  trust_visible: { zh: '页面可见数据', en: 'Visible page data', th: 'ข้อมูลที่เห็นในหน้า' },
+  trust_lock_cookie: { zh: 'Cookie', en: 'Cookies', th: 'คุกกี้' },
+  trust_lock_login: { zh: '登录信息', en: 'Login details', th: 'ข้อมูลเข้าสู่ระบบ' },
+  trust_lock_server: { zh: '服务端访问 Facebook', en: 'Server access to Facebook', th: 'เซิร์ฟเวอร์เข้าถึง Facebook' },
+  trust_never: { zh: '从不读取', en: 'Never read', th: 'ไม่เคยอ่าน' },
 };
+
 
 export function currentLang() {
   const q = new URLSearchParams(location.search).get('lang');
