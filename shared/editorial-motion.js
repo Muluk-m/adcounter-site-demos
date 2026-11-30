@@ -44,9 +44,10 @@ function addMarker(svg, id, color) {
   m.setAttribute("viewBox", "0 0 8 8");
   m.setAttribute("refX", "7");
   m.setAttribute("refY", "4");
-  m.setAttribute("markerWidth", "6");
-  m.setAttribute("markerHeight", "6");
+  m.setAttribute("markerWidth", "7");
+  m.setAttribute("markerHeight", "7");
   m.setAttribute("orient", "auto");
+  m.setAttribute("markerUnits", "userSpaceOnUse");
   const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
   p.setAttribute("d", "M 0 0.6 L 7 4 L 0 7.4 Z");
   p.setAttribute("fill", color);
@@ -225,7 +226,7 @@ function mountHowTrack() {
     const r = root.getBoundingClientRect();
     svg.setAttribute("viewBox", `0 0 ${r.width} ${r.height}`);
     svg.replaceChildren();
-    addMarker(svg, "how-arrow", "rgba(11,104,186,.65)");
+    addMarker(svg, "how-arrow", "#0B68BA");
     const anchors = stations.map((st) => {
       const mini = st.querySelector(".mini") || st;
       return point(mini, root);
@@ -233,31 +234,13 @@ function mountHowTrack() {
     const stacked = anchors.length > 1 && anchors[1].cx - anchors[0].cx < 40;
     const y = anchors.reduce((s, a) => s + a.cy, 0) / anchors.length;
 
-    const dock = (x, y) => {
-      const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-      c.setAttribute("cx", String(x));
-      c.setAttribute("cy", String(y));
-      c.setAttribute("r", "2.4");
-      c.setAttribute("class", "dock");
-      svg.appendChild(c);
-    };
-
     const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
     if (stacked) {
       const x = Math.min(...anchors.map((a) => a.left)) - 18;
-      const ticks = [];
-      anchors.forEach((a, i) => {
-        ticks.push(`M ${x} ${a.cy} L ${a.left} ${a.cy}`);
-        dock(a.left, a.cy);
-      });
+      const ticks = anchors.map((a) => `M ${x} ${a.cy} L ${a.left} ${a.cy}`);
       p.setAttribute("d", `M ${x} ${anchors[0].cy} L ${x} ${anchors[anchors.length - 1].cy} ${ticks.join(" ")}`);
     } else {
-      // One straight rail at mini mid-height, edge to edge, ending at the last card.
       p.setAttribute("d", `M ${anchors[0].right} ${y} L ${anchors[anchors.length - 1].left} ${y}`);
-      anchors.forEach((a, i) => {
-        if (i > 0) dock(a.left, y);
-        if (i < anchors.length - 1) dock(a.right, y);
-      });
     }
     p.setAttribute("class", "track");
     p.setAttribute("marker-end", "url(#how-arrow)");
@@ -308,24 +291,25 @@ function mountRolesFlow() {
     const r = root.getBoundingClientRect();
     svg.setAttribute("viewBox", `0 0 ${r.width} ${r.height}`);
     svg.replaceChildren();
-    addMarker(svg, "role-arrow", "rgba(11,104,186,.65)");
+    addMarker(svg, "role-arrow", "#0B68BA");
     const a = point(from, root);
     const b = point(to, root);
     const stacked = Math.abs(a.cx - b.cx) < 48;
     let d, endPt, startPt;
     if (stacked) {
+      // 项目方 is on top, 投放方 below: flow upward into 项目方.
       const fromScene = from.closest(".role-scene") || from;
       const toScene = to.closest(".role-scene") || to;
       const fs = point(fromScene, root);
       const ts = point(toScene, root);
       startPt = { x: fs.cx, y: fs.top };
-      endPt = { x: ts.cx, y: ts.bottom };
+      endPt = { x: ts.cx, y: ts.bottom + 1 };
       d = `M ${startPt.x} ${startPt.y} L ${endPt.x} ${endPt.y}`;
     } else {
       // 投放方 (right) → 项目方 (left), at the shared miniature midline.
       const y = (a.cy + b.cy) / 2;
       startPt = { x: a.left, y };
-      endPt = { x: b.right, y };
+      endPt = { x: b.right + 1, y };
       d = `M ${startPt.x} ${startPt.y} L ${endPt.x} ${endPt.y}`;
     }
     const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -333,19 +317,9 @@ function mountRolesFlow() {
     p.setAttribute("class", "track");
     p.setAttribute("marker-end", "url(#role-arrow)");
     svg.appendChild(p);
-    const dock = (pt) => {
-      const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-      c.setAttribute("cx", String(pt.x));
-      c.setAttribute("cy", String(pt.y));
-      c.setAttribute("r", "2.6");
-      c.setAttribute("class", "dock");
-      svg.appendChild(c);
-    };
-    dock(startPt);
-    dock(endPt);
     if (reduced) return;
-    animateDot(p, { duration: 2600, delay: 0, radius: 3.6 });
-    animateDot(p, { duration: 2600, delay: 1300, radius: 3.6 });
+    animateDot(p, { duration: 2600, delay: 0, radius: 3.4 });
+    animateDot(p, { duration: 2600, delay: 1300, radius: 3.4 });
   };
 
   const ro = new ResizeObserver(() => draw());
