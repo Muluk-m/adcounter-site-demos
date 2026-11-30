@@ -158,8 +158,8 @@ html[data-lang="th"] h1, html[data-lang="th"] h2{font-family:"Noto Sans Thai", "
 .rule{width:48px;height:1px;background:#1A1916;margin-bottom:28px}
 .flow{display:grid;grid-template-columns:minmax(176px,.84fr) minmax(124px,.7fr) minmax(300px,1.9fr);gap:8px 36px;align-items:center;min-width:0}
 .flow .arrow{display:none}
-.flow .dash-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin-bottom:4px}
-.flow .dash-title{white-space:nowrap;min-width:0}
+.flow .dash-head{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin-bottom:4px;text-align:left}
+.flow .dash-title{white-space:nowrap;min-width:0;text-align:left}
 .flow .dash-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 12px}
 .flow .updated{flex-shrink:0;font-size:11px;padding:4px 8px}
 .flow .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -196,18 +196,19 @@ html[data-theme="editorial"] svg.flow-lines .dot{filter:drop-shadow(0 0 3px rgba
 .point h3,.point p{grid-column:2}
 
 /* How-it-works: connected stations */
-.how{background:#fff;border-block:1px solid var(--line)}
-.how-track{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px;margin-top:36px;overflow:visible}
-.how-station{position:relative;z-index:1;min-width:0}
-.how-station h3{font-family:"IBM Plex Serif","Noto Sans Thai",serif;font-weight:500;font-size:18px;margin:14px 0 6px}
-.how-station .step-num{margin:12px 0 0;background:transparent;padding:0;width:auto;height:auto;justify-content:flex-start;color:var(--muted);font-size:12px;letter-spacing:.08em}
-.how-station p{font-size:13px;line-height:1.55}
+.how{background:transparent;border:0}
+.how-track{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:40px;row-gap:0;margin-top:36px;overflow:visible}
+.how-station{position:relative;z-index:1;min-width:0;display:grid;grid-template-rows:subgrid;grid-row:span 4;align-items:start}
+.how-station h3{font-family:"IBM Plex Serif","Noto Sans Thai",serif;font-weight:500;font-size:18px;margin:8px 0 6px;line-height:1.35}
+.how-station .step-num{margin:16px 0 0;background:transparent;padding:0;width:auto;height:auto;justify-content:flex-start;color:var(--muted);font-size:12px;letter-spacing:.08em;line-height:1}
+.how-station p{font-size:13px;line-height:1.55;margin:0}
 .mini{background:#FFFcf7;border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 8px 24px rgba(40,30,10,.04);font-size:11px;color:var(--fg)}
+.how-station .mini{min-height:168px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;position:relative;z-index:2}
 .how-station.is-current .mini{border-color:#c5d9ec;box-shadow:0 0 0 1px rgba(11,104,186,.08), 0 10px 28px rgba(40,30,10,.06)}
 .mini-bar{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:11px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .mini-row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;color:var(--muted)}
 .mini-row strong{color:var(--fg);font-weight:600}
-.mini-invite,.mini-btn{margin-top:8px;display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 8px;border-radius:6px;border:1px solid var(--line);font-size:11px;font-weight:600}
+.mini-invite,.mini-btn{margin-top:8px;display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 10px;border-radius:6px;border:1px solid var(--line);font-size:11px;font-weight:600;align-self:flex-start;width:auto}
 .mini-btn{background:#0B68BA;color:#fff;border-color:#0B68BA}
 .mini-acc{display:flex;align-items:center;gap:6px;padding:3px 0}
 .mini-acc i{width:8px;height:8px;border-radius:2px;background:#0B68BA;flex-shrink:0;opacity:.8}
@@ -217,14 +218,16 @@ html[data-theme="editorial"] svg.flow-lines .dot{filter:drop-shadow(0 0 3px rgba
 .mini-url{flex:1;min-width:0;font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--muted);background:var(--chip-bg);border-radius:4px;padding:2px 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mini-ext{width:16px;height:16px;border-radius:4px;background:#e6f2fc;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .mini-metric{font-family:"JetBrains Mono",monospace;font-size:16px;font-weight:500;letter-spacing:-.03em;margin:4px 0}
-svg.how-lines,svg.role-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
-svg.how-lines .track,svg.role-lines .track{fill:none;stroke:rgba(11,104,186,.3);stroke-width:1.25}
+svg.how-lines,svg.role-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+svg.role-lines{z-index:3}
+svg.how-lines .track,svg.role-lines .track{fill:none;stroke:rgba(11,104,186,.5);stroke-width:1.75;stroke-linecap:round}
+svg.how-lines .dock,svg.role-lines .dock{fill:#0B68BA}
 
 /* Trust diagram */
 .trust{background:transparent}
-.trust .wrap > .lede{max-width:40em;margin-top:12px}
-.trust-diagram{display:grid;grid-template-columns:1.15fr auto 1fr;gap:20px 28px;align-items:stretch;margin-top:36px}
-.trust-pane{background:#FFFcf7;border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:0 10px 28px rgba(40,30,10,.04);min-width:0}
+.trust .wrap > .lede{max-width:54em;margin-top:12px}
+.trust-diagram{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;align-items:stretch;margin-top:36px}
+.trust-pane{background:#FFFcf7;border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:0 10px 28px rgba(40,30,10,.04);min-width:0;display:flex;flex-direction:column}
 .trust-pane-label{font-size:11px;letter-spacing:.04em;color:var(--muted);font-weight:600;margin-bottom:12px}
 .ads-fragment{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
 .ads-fragment .scan-head{display:flex;justify-content:space-between;padding:8px 10px;background:var(--bar);font-size:11px;color:var(--muted);border-bottom:1px solid var(--line)}
@@ -232,23 +235,25 @@ svg.how-lines .track,svg.role-lines .track{fill:none;stroke:rgba(11,104,186,.3);
 .scan-row:first-of-type{border-top:0}
 .scan-row.is-scanning{background:rgba(11,104,186,.07);box-shadow:inset 3px 0 0 #0B68BA}
 .scan-row .num{font-size:12px}
-.trust-cap{margin:12px 0 0;font-size:13px;color:var(--fg);font-weight:500}
-.trust-pane.is-locked .trust-cap{color:var(--muted);font-weight:500}
-.trust-div{width:1px;background:var(--line);align-self:stretch}
+.trust-body{flex:1;min-height:0}
+.trust-caps{margin-top:auto;padding-top:14px;min-height:2.8em;display:flex;flex-direction:column;justify-content:flex-start;gap:4px}
+.trust-cap{margin:0;font-size:13px;color:var(--fg);font-weight:500;line-height:1.45}
 .lock-list{display:grid;gap:8px}
 .lock-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1px dashed var(--line);background:#f7f4ee;color:var(--fg);font-size:13px}
 .lock-item svg{flex-shrink:0;color:#6A655C}
 .lock-tag{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap}
 
 /* Roles: two facing scenes */
-.role-stage{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:36px;overflow:visible}
-.role-scene{position:relative;z-index:1;background:#FFFcf7;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 10px 28px rgba(40,30,10,.04);min-width:0}
+.role-stage{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:96px;margin-top:36px;overflow:visible;align-items:stretch}
+.role-scene{position:relative;z-index:1;background:#FFFcf7;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 10px 28px rgba(40,30,10,.04);min-width:0;display:flex;flex-direction:column}
 .role-scene .role-icon{margin-bottom:12px}
-.role-scene h3{font-family:"IBM Plex Serif","Noto Sans Thai",serif;font-weight:500;font-size:22px;margin-bottom:6px}
-.role-scene > p{margin-bottom:14px}
-.role-mini{margin:4px 0 16px}
-.role-scene ul{margin:0}
-.close{background:#1A1916;color:#F7F4EE;--muted:#B6B0A4}
+.role-scene h3{font-family:"IBM Plex Serif","Noto Sans Thai",serif;font-weight:500;font-size:22px;margin:0 0 6px}
+.role-scene > p{margin:0 0 16px;min-height:3.15em}
+.role-mini{margin:0 0 16px;height:152px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;position:relative;z-index:2}
+.role-scene ul{margin-top:auto;padding:0;list-style:none;display:grid;gap:8px}
+.role-scene li{position:relative;padding-left:16px;font-size:14px;line-height:1.45}
+.role-scene li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:#0B68BA}
+.close{background:#1A1916;color:#F7F4EE;--fg:#F7F4EE;--muted:#B6B0A4;--line:rgba(247,244,238,.32);--hover:rgba(247,244,238,.08);--chip-bg:rgba(247,244,238,.08)}
 .close-inner p{color:#B6B0A4}
 
 @media (max-width:1100px){
@@ -256,7 +261,7 @@ svg.how-lines .track,svg.role-lines .track{fill:none;stroke:rgba(11,104,186,.3);
   .hero{padding:48px 0 56px}
   .flow{grid-template-columns:1fr;gap:20px;padding-right:4px}
   .flow-col{padding-right:28px}
-  .flow .dash-head{flex-wrap:wrap}
+  .flow .dash-head{flex-wrap:wrap;align-items:flex-start;text-align:left}
 }
 @media (max-width:430px){
   .brand > span:not(.logo-mark){display:none}
@@ -264,14 +269,23 @@ svg.how-lines .track,svg.role-lines .track{fill:none;stroke:rgba(11,104,186,.3);
   .lang-btn{min-width:44px}
   .lang-btn[data-lang="th"]{min-width:52px;padding:0 8px}
 }
+@media (max-width:640px){
+  .flow .dash-head{flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left}
+  .flow .dash-title,.flow .dash-meta,.flow .updated{text-align:left;align-self:flex-start;margin-left:0}
+}
 @media (max-width:900px){
   .hero{padding:36px 0 48px}
   .hero h1{font-size:36px}
   .hero-actions{margin-top:24px}
-  .how-track{grid-template-columns:1fr;gap:28px;padding-left:24px}
+  .how-track{grid-template-columns:1fr;column-gap:0;row-gap:28px;padding-left:28px}
+  .how-station{display:block;grid-row:auto}
+  .how-station .mini{height:auto;min-height:0}
   .trust-diagram{grid-template-columns:1fr;gap:16px}
-  .trust-div{width:auto;height:1px}
-  .role-stage{grid-template-columns:1fr;gap:36px}
+  .trust-caps{min-height:0}
+  .trust-pane.is-locked .trust-pane-label{display:none}
+  .role-stage{grid-template-columns:1fr;gap:48px}
+  .role-scene > p{min-height:0}
+  .role-mini{height:auto;min-height:0}
   .points-grid{grid-template-columns:1fr}
   .flow .st{max-width:none;text-align:left}
 }
@@ -452,23 +466,31 @@ svg.how-lines .track,svg.role-lines .track{fill:none;stroke:rgba(11,104,186,.3);
         <div class="trust-diagram">
           <div class="trust-pane is-open">
             <div class="trust-pane-label" data-i18n="trust_visible">页面可见数据</div>
-            <div class="ads-fragment">
-              <div class="scan-head"><span>Ads Manager</span><span data-i18n="mock_caption">示例数据</span></div>
-              <div class="scan-row"><span>SEA-Shop-03</span><span class="num">1,084.60</span></div>
-              <div class="scan-row"><span>SEA-Shop-07</span><span class="num">824.00</span></div>
-              <div class="scan-row"><span>SEA-Beauty-01</span><span class="num">412.37</span></div>
+            <div class="trust-body">
+              <div class="ads-fragment">
+                <div class="scan-head"><span>Ads Manager</span><span data-i18n="mock_caption">示例数据</span></div>
+                <div class="scan-row"><span>SEA-Shop-03</span><span class="num">1,084.60</span></div>
+                <div class="scan-row"><span>SEA-Shop-07</span><span class="num">824.00</span></div>
+                <div class="scan-row"><span>SEA-Beauty-01</span><span class="num">412.37</span></div>
+              </div>
             </div>
-            <p class="trust-cap" data-i18n="trust_1">只读可见数据</p>
+            <div class="trust-caps">
+              <p class="trust-cap" data-i18n="trust_1">只读可见数据</p>
+            </div>
           </div>
-          <div class="trust-div" aria-hidden="true"></div>
           <div class="trust-pane is-locked">
-            <div class="lock-list">
-              <div class="lock-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="trust_lock_cookie">Cookie</span><span class="lock-tag" data-i18n="trust_never">从不读取</span></div>
-              <div class="lock-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="trust_lock_login">登录信息</span><span class="lock-tag" data-i18n="trust_never">从不读取</span></div>
-              <div class="lock-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="trust_lock_server">服务端访问 Facebook</span><span class="lock-tag" data-i18n="trust_never">从不读取</span></div>
+            <div class="trust-pane-label" aria-hidden="true">&nbsp;</div>
+            <div class="trust-body">
+              <div class="lock-list">
+                <div class="lock-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="trust_lock_cookie">Cookie</span><span class="lock-tag" data-i18n="trust_never">从不读取</span></div>
+                <div class="lock-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="trust_lock_login">登录信息</span><span class="lock-tag" data-i18n="trust_never">从不读取</span></div>
+                <div class="lock-item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="trust_lock_server">服务端访问 Facebook</span><span class="lock-tag" data-i18n="trust_never">从不读取</span></div>
+              </div>
             </div>
-            <p class="trust-cap" data-i18n="trust_2">不读 Cookie，不碰登录信息</p>
-            <p class="trust-cap" data-i18n="trust_3">服务端从不访问 Facebook</p>
+            <div class="trust-caps">
+              <p class="trust-cap" data-i18n="trust_2">不读 Cookie，不碰登录信息</p>
+              <p class="trust-cap" data-i18n="trust_3">服务端从不访问 Facebook</p>
+            </div>
           </div>
         </div>
       </div>

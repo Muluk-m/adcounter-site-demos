@@ -231,26 +231,34 @@ function mountHowTrack() {
       return point(mini, root);
     });
     const stacked = anchors.length > 1 && anchors[1].cx - anchors[0].cx < 40;
-    const yTop = Math.max(...anchors.map((a) => a.top + 10));
-    const yBot = Math.min(...anchors.map((a) => a.bottom - 10));
-    const y = yTop < yBot ? (yTop + yBot) / 2 : anchors[0].cy;
-    const dParts = [];
+    const y = anchors.reduce((s, a) => s + a.cy, 0) / anchors.length;
+
+    const dock = (x, y) => {
+      const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      c.setAttribute("cx", String(x));
+      c.setAttribute("cy", String(y));
+      c.setAttribute("r", "2.4");
+      c.setAttribute("class", "dock");
+      svg.appendChild(c);
+    };
+
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
     if (stacked) {
-      const x = Math.min(...anchors.map((a) => a.left)) - 16;
-      dParts.push(`M ${x} ${anchors[0].top + 8}`);
-      dParts.push(`L ${x} ${anchors[anchors.length - 1].cy}`);
-    } else {
+      const x = Math.min(...anchors.map((a) => a.left)) - 18;
+      const ticks = [];
       anchors.forEach((a, i) => {
-        if (i === 0) dParts.push(`M ${a.right} ${y}`);
-        else {
-          const prev = anchors[i - 1];
-          const midX = (prev.right + a.left) / 2;
-          dParts.push(`C ${midX} ${y}, ${midX} ${y}, ${a.left} ${y}`);
-        }
+        ticks.push(`M ${x} ${a.cy} L ${a.left} ${a.cy}`);
+        dock(a.left, a.cy);
+      });
+      p.setAttribute("d", `M ${x} ${anchors[0].cy} L ${x} ${anchors[anchors.length - 1].cy} ${ticks.join(" ")}`);
+    } else {
+      // One straight rail at mini mid-height, edge to edge, ending at the last card.
+      p.setAttribute("d", `M ${anchors[0].right} ${y} L ${anchors[anchors.length - 1].left} ${y}`);
+      anchors.forEach((a, i) => {
+        if (i > 0) dock(a.left, y);
+        if (i < anchors.length - 1) dock(a.right, y);
       });
     }
-    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    p.setAttribute("d", dParts.join(" "));
     p.setAttribute("class", "track");
     p.setAttribute("marker-end", "url(#how-arrow)");
     svg.appendChild(p);
@@ -259,7 +267,7 @@ function mountHowTrack() {
       stations.forEach((s) => s.classList.add("is-current"));
       return;
     }
-    animateDot(p, { duration: 5200, delay: 0, radius: 3.2 });
+    animateDot(p, { duration: 5200, delay: 0, radius: 3.4 });
   };
 
   const ro = new ResizeObserver(() => draw());
@@ -304,27 +312,40 @@ function mountRolesFlow() {
     const a = point(from, root);
     const b = point(to, root);
     const stacked = Math.abs(a.cx - b.cx) < 48;
-    let start, end, d;
+    let d, endPt, startPt;
     if (stacked) {
-      const below = a.top >= b.top ? a : b;
-      const above = below === a ? b : a;
-      start = { x: below.cx, y: below.top };
-      end = { x: above.cx, y: above.bottom };
-      const midY = (start.y + end.y) / 2;
-      d = `M ${start.x} ${start.y} C ${start.x} ${midY}, ${end.x} ${midY}, ${end.x} ${end.y}`;
+      const fromScene = from.closest(".role-scene") || from;
+      const toScene = to.closest(".role-scene") || to;
+      const fs = point(fromScene, root);
+      const ts = point(toScene, root);
+      startPt = { x: fs.cx, y: fs.top };
+      endPt = { x: ts.cx, y: ts.bottom };
+      d = `M ${startPt.x} ${startPt.y} L ${endPt.x} ${endPt.y}`;
     } else {
-      start = a.cx < b.cx ? { x: a.right, y: a.cy } : { x: a.left, y: a.cy };
-      end = a.cx < b.cx ? { x: b.left, y: b.cy } : { x: b.right, y: b.cy };
-      d = curveH(start, end);
+      // 投放方 (right) → 项目方 (left), at the shared miniature midline.
+      const y = (a.cy + b.cy) / 2;
+      startPt = { x: a.left, y };
+      endPt = { x: b.right, y };
+      d = `M ${startPt.x} ${startPt.y} L ${endPt.x} ${endPt.y}`;
     }
     const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
     p.setAttribute("d", d);
     p.setAttribute("class", "track");
     p.setAttribute("marker-end", "url(#role-arrow)");
     svg.appendChild(p);
+    const dock = (pt) => {
+      const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      c.setAttribute("cx", String(pt.x));
+      c.setAttribute("cy", String(pt.y));
+      c.setAttribute("r", "2.6");
+      c.setAttribute("class", "dock");
+      svg.appendChild(c);
+    };
+    dock(startPt);
+    dock(endPt);
     if (reduced) return;
-    animateDot(p, { duration: 2800, delay: 0, radius: 3 });
-    animateDot(p, { duration: 2800, delay: 1400, radius: 3 });
+    animateDot(p, { duration: 2600, delay: 0, radius: 3.6 });
+    animateDot(p, { duration: 2600, delay: 1300, radius: 3.6 });
   };
 
   const ro = new ResizeObserver(() => draw());
